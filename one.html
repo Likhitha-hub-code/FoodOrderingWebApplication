@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zomato Dashboard — Clone (HTML/CSS/JS)</title>
+  <style>
+    /* Simple, modern CSS to mimic a food-delivery dashboard */
+    :root{
+      --accent:#ff3b30; /* Zomato-like red */
+      --muted:#6b7280;
+      --bg:#f7f7f8;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.85);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#fbfbfc, #f3f4f6);color:#111}
+    .app{display:grid;grid-template-columns:280px 1fr 360px;gap:20px;padding:22px;max-width:1300px;margin:24px auto}
+
+    /* Sidebar */
+    .sidebar{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(18,18,20,0.06)}
+    .brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+    .logo{width:44px;height:44px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    h1{font-size:16px;margin:0}
+    .location{margin-top:6px;color:var(--muted);font-size:13px}
+
+    .filters{margin-top:18px}
+    .filter-btn{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;border:1px solid #eee;margin-bottom:8px;cursor:pointer;text-decoration:none;color:inherit}
+    .filter-btn.active{background:#fff;border-color:rgba(0,0,0,0.06);box-shadow:0 4px 12px rgba(16,24,40,0.04)}
+
+    .categories{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .cat{padding:8px 10px;border-radius:999px;background:linear-gradient(180deg,#fff,#fafafa);border:1px solid #eee;font-size:13px;text-decoration:none;color:inherit}
+
+    /* Middle content */
+    .main{display:flex;flex-direction:column;gap:18px}
+    .topbar{display:flex;gap:14px;align-items:center}
+    .search{flex:1;display:flex;gap:8px;background:var(--card);padding:12px;border-radius:12px;align-items:center}
+    .search input{flex:1;border:0;outline:0;font-size:15px}
+    .search .btn{background:var(--accent);color:#fff;padding:10px 12px;border-radius:8px;border:0}
+
+    .sorts{display:flex;gap:8px;align-items:center}
+    .chip{padding:8px 10px;border-radius:10px;background:linear-gradient(180deg,#fff,#fafafa);border:1px solid #eee;cursor:pointer;text-decoration:none;color:inherit}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(15,23,42,0.04);border:1px solid rgba(16,24,40,0.03);text-decoration:none;color:inherit;display:block}
+    .card .img{height:160px;background-size:cover;background-position:center}
+    .card .body{padding:12px}
+    .card h3{margin:0 0 6px 0;font-size:16px}
+    .meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px}
+    .badge{background:#f1f5f9;padding:6px 8px;border-radius:8px;font-weight:600}
+    .fav{cursor:pointer}
+
+    /* Right column - map / details */
+    .panel{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(12,15,20,0.04)}
+    .map{height:300px;border-radius:10px;background:linear-gradient(180deg,#eef2ff,#e6eefb);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+    .list-compact{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    .mini{display:flex;gap:10px;align-items:center}
+    .mini .thumb{width:56px;height:56px;border-radius:8px;background:#eee}
+
+    /* Responsive */
+    @media (max-width:1080px){.app{grid-template-columns:1fr;max-width:920px;padding:12px}.grid{grid-template-columns:repeat(2,1fr)}.panel{order:3}}
+    @media (max-width:640px){.grid{grid-template-columns:1fr}}
+
+    /* small components */
+    .rating{background:linear-gradient(180deg,#eaf9f1,#ddf3e8);padding:6px 8px;border-radius:8px;font-weight:700;color:#0f5132}
+
+    /* footer */
+    .footer{display:flex;justify-content:center;color:var(--muted);padding:18px}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="#" class="logo" id="home-link">Z</a>
+        <div>
+          <h1><a href="#" style="text-decoration:none;color:inherit">Zomato Clone</a></h1>
+          <div class="location">Delivering to <a href="#" id="user-location">Koramangala, BLR</a></div>
+        </div>
+      </div>
+
+      <div class="filters">
+        <a href="#all" class="filter-btn active" data-filter="all">All Restaurants</a>
+        <a href="#open" class="filter-btn" data-filter="open">Open Now</a>
+        <a href="#rated" class="filter-btn" data-filter="rated">Top Rated</a>
+        <a href="#offers" class="filter-btn" data-filter="offers">Offers</a>
+
+        <div style="margin-top:12px;font-size:13px;color:var(--muted)">Cuisines</div>
+        <div class="categories" id="cuisines">
+          <!-- categories injected by JS -->
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <form id="searchForm" class="search" action="#" onsubmit="event.preventDefault(); applyFilters({query: document.getElementById('searchInput').value});">
+          <svg style="width:20px;height:20px" viewBox="0 0 24 24"><path fill="#9ca3af" d="M9.5 3A6.5 6.5 0 1 1 3 9.5 6.509 6.509 0 0 1 9.5 3m0-2A8.5 8.5 0 1 0 18 9.5 8.51 8.51 0 0 0 9.5 1z"></path></svg>
+          <input id="searchInput" placeholder="Search for restaurant, cuisine or a dish" />
+          <button class="btn" id="searchBtn" type="submit">Search</button>
+        </form>
+
+        <div class="sorts">
+          <a href="#pop" class="chip" data-sort="pop">Popularity</a>
+          <a href="#rating" class="chip" data-sort="rating">Rating</a>
+          <a href="#delivery" class="chip" data-sort="delivery">Delivery Time</a>
+        </div>
+      </div>
+
+      <section id="results" class="grid">
+        <!-- restaurant cards injected by JS -->
+      </section>
+
+      <div class="footer">Showing <span id="count">0</span> restaurants — Built with HTML/CSS/JS</div>
+    </main>
+
+    <aside class="panel">
+      <h3><a href="#map" style="text-decoration:none;color:inherit">Nearby on map</a></h3>
+      <a href="#map" class="map">Map placeholder (use Google Maps/Leaflet in real app)</a>
+
+      <h4 style="margin-top:12px">Trending</h4>
+      <div class="list-compact" id="trending">
+        <!-- small list injected by JS -->
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Mock dataset — replace with API in real app
+    const restaurants = [
+      {id:1,name:"Bomras Kitchen",cuisine:["North Indian","Biryani"],rating:4.6,delivery:30,price:350,open:true,offers:true,img:'/mnt/data/one.jpg'},
+      {id:2,name:"Pasta Fresca",cuisine:["Italian","Pasta"],rating:4.3,delivery:25,price:420,open:false,offers:false,img:'https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?auto=format&fit=crop&w=800&q=60'},
+      {id:3,name:"Green Bowl",cuisine:["Healthy","Salads"],rating:4.8,delivery:22,price:280,open:true,offers:false,img:'https://images.unsplash.com/photo-1544025162-3a27c1f3f9d?auto=format&fit=crop&w=800&q=60'},
+      {id:4,name:"Spice Route",cuisine:["Chinese","Asian"],rating:4.2,delivery:35,price:200,open:true,offers:true,img:'https://images.unsplash.com/photo-1542444459-db31d6a6b8e6?auto=format&fit=crop&w=800&q=60'},
+      {id:5,name:"Curry House",cuisine:["South Indian","Curry"],rating:4.5,delivery:28,price:150,open:false,offers:true,img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=60'},
+      {id:6,name:"Sushi Express",cuisine:["Japanese","Sushi"],rating:4.7,delivery:18,price:520,open:true,offers:false,img:'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=60'},
+      {id:7,name:"The Biryani Co.",cuisine:["Biryani","Mughlai"],rating:4.4,delivery:40,price:330,open:true,offers:true,img:'https://images.unsplash.com/photo-1562967916-eb82221dfb36?auto=format&fit=crop&w=800&q=60'},
+      {id:8,name:"Burger Barn",cuisine:["Burgers","Fast Food"],rating:4.1,delivery:20,price:199,open:true,offers:false,img:'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=60'},
+      {id:9,name:"Taco Town",cuisine:["Mexican","Tacos"],rating:4.0,delivery:26,price:220,open:false,offers:false,img:'https://images.unsplash.com/photo-1601924582975-4f3e0f5d8a5f?auto=format&fit=crop&w=800&q=60'}
+    ];
+
+    // Init
+    const resultsEl = document.getElementById('results');
+    const cuisinesEl = document.getElementById('cuisines');
+    const trendingEl = document.getElementById('trending');
+    const countEl = document.getElementById('count');
+
+    // populate cuisine chips
+    const cuisineSet = new Set();
+    restaurants.forEach(r=>r.cuisine.forEach(c=>cuisineSet.add(c)));
+    const cuisines = Array.from(cuisineSet);
+    cuisines.forEach(c=>{
+      const d = document.createElement('a'); d.className='cat'; d.textContent=c; d.href='#cuisine-'+c.replace(/\s+/g,''); d.onclick = (e)=>{ e.preventDefault(); applyFilters({cuisine:c}); };
+      cuisinesEl.appendChild(d);
+    });
+
+    // render functions
+    function render(list){
+      resultsEl.innerHTML='';
+      list.forEach(r=>{
+        const card = document.createElement('a'); card.className='card'; card.href = '#restaurant-'+r.id; card.onclick = (e)=>{ e.preventDefault(); viewMenu(r.id); };
+        card.innerHTML = `
+          <div class="img" style="background-image:url('${r.img}')"></div>
+          <div class="body">
+            <div style="display:flex;justify-content:space-between;align-items:start;gap:10px">
+              <div>
+                <h3>${r.name}</h3>
+                <div class="meta"> <div>${r.cuisine.join(' • ')}</div> <div>${r.delivery} mins</div> </div>
+              </div>
+              <div style="text-align:right">
+                <div class="rating">${r.rating}</div>
+                <div style="margin-top:8px">₹${r.price} for two</div>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+              <div style="color:var(--muted);font-size:13px">${r.open? 'Open' : 'Closed' } • ${r.offers? 'Offers' : ''}</div>
+              <div style="display:flex;gap:8px">
+                <button class="chip" onclick="event.stopPropagation(); viewMenu(${r.id})">View menu</button>
+                <a href="#fav-${r.id}" class="fav" onclick="event.stopPropagation(); toggleFav(${r.id}, this)">♡</a>
+              </div>
+            </div>
+          </div>`;
+        resultsEl.appendChild(card);
+      });
+      countEl.textContent = list.length;
+    }
+
+    function renderTrending(){
+      trendingEl.innerHTML='';
+      const top = restaurants.slice().sort((a,b)=>b.rating-a.rating).slice(0,4);
+      top.forEach(r=>{
+        const el = document.createElement('a'); el.className='mini'; el.href = '#restaurant-'+r.id; el.onclick = (e)=>{ e.preventDefault(); viewMenu(r.id); };
+        el.innerHTML = `<div class="thumb" style="background-image:url('${r.img}');background-size:cover"></div>
+                        <div style="flex:1"><strong>${r.name}</strong><div style="font-size:13px;color:var(--muted)">${r.cuisine.join(', ')}</div></div>
+                        <div style="font-weight:700">${r.rating}</div>`;
+        trendingEl.appendChild(el);
+      });
+    }
+
+    // simple search / filter / sort
+    function applyFilters(opts={}){
+      let filtered = restaurants.slice();
+      if(opts.filter){
+        if(opts.filter==='open') filtered = filtered.filter(r=>r.open);
+        if(opts.filter==='rated') filtered = filtered.filter(r=>r.rating>=4.5);
+        if(opts.filter==='offers') filtered = filtered.filter(r=>r.offers);
+      }
+      if(opts.cuisine){ filtered = filtered.filter(r=>r.cuisine.includes(opts.cuisine)); }
+      if(opts.query){ const q = opts.query.toLowerCase(); filtered = filtered.filter(r=> r.name.toLowerCase().includes(q) || r.cuisine.join(' ').toLowerCase().includes(q)); }
+      if(opts.sort){
+        if(opts.sort==='rating') filtered.sort((a,b)=>b.rating-a.rating);
+        if(opts.sort==='delivery') filtered.sort((a,b)=>a.delivery-b.delivery);
+        if(opts.sort==='pop') filtered.sort((a,b)=>b.id-a.id);
+      }
+      render(filtered);
+    }
+
+    // event listeners
+    document.getElementById('searchBtn').addEventListener('click', (e)=>{ e.preventDefault(); const q=document.getElementById('searchInput').value; applyFilters({query:q}); });
+    document.getElementById('searchInput').addEventListener('keydown',(e)=>{ if(e.key==='Enter') document.getElementById('searchBtn').click(); });
+
+    document.querySelectorAll('.filter-btn').forEach(btn=>{
+      btn.addEventListener('click',(e)=>{
+        e.preventDefault();
+        document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        applyFilters({filter: f});
+      });
+    });
+
+    document.querySelectorAll('.chip').forEach(s=>s.addEventListener('click',(e)=>{ e.preventDefault(); document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); s.classList.add('active'); applyFilters({sort:s.dataset.sort}); }));
+
+    // small helpers
+    function viewMenu(id){ const r = restaurants.find(x=>x.id===id); alert('Opening menu for '+r.name+' — (demo)'); }
+    function toggleFav(id,el){ el.textContent = el.textContent.trim()==='♡' ? '♥' : '♡'; }
+
+    // initial render
+    render(restaurants);
+    renderTrending();
+  </script>
+</body>
+</html>

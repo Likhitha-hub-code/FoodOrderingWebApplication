@@ -1,0 +1,97 @@
+/* Zomato-Themed Login Page */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(rgba(16, 4, 2, 0.8), rgba(32, 19, 17, 0.8)),
+                url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092') no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    padding: 15px;
+}
+
+.form-box {
+    background: #fff7f5;
+    padding: 35px 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+}
+
+.form-box:hover {
+    transform: translateY(-5px);
+}
+
+.form-box h2 {
+    margin-bottom: 25px;
+    color: #ff6347; /* Tomato Red */
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.form-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #fff;
+    color: #333;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-box input:focus {
+    border-color: #ff6347;
+    box-shadow: 0 0 8px rgba(255, 99, 71, 0.4);
+}
+
+.form-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    background-color: #ff6347;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.form-box button:hover {
+    background-color: #e5533c;
+}
+
+.form-box p {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #666;
+}
+
+.form-box p a {
+    color: #ff6347;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.form-box p a:hover {
+    color: #e5533c;
+    text-decoration: underline;
+}

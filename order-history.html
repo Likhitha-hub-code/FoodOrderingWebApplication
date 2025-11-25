@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order History | Tomato</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #fff0ec, #ffe7e1);
+    color: #333;
+  }
+
+  header {
+    background: #100402de;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  header a {
+    color: white;
+    text-decoration: none;
+  }
+
+  .orders-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    padding: 35px;
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  h2 {
+    text-align: center;
+    color: #ff6347;
+    margin-bottom: 20px;
+  }
+
+  .order {
+    border: 2px solid #ff6347;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background: #fff7f5;
+  }
+
+  .order h4 {
+    margin: 0 0 10px;
+    color: #333;
+  }
+
+  .order p {
+    margin: 5px 0;
+    color: #555;
+  }
+
+  .order ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .order ul li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .order ul li img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-right: 10px;
+  }
+
+  .clear-btn {
+    display: block;
+    margin: 20px auto 0 auto;
+    padding: 12px 25px;
+    background: #ff6347;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .clear-btn:hover {
+    background: #ff826a;
+  }
+
+  footer {
+    text-align: center;
+    background: #201311e0;
+    color: white;
+    padding: 1rem;
+    margin-top: 2rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h2>🍅 Tomato</h2>
+  <a href="index.html">← Home</a>
+</header>
+
+<div class="orders-container">
+  <h2>Your Orders</h2>
+  <div id="orders-list"></div>
+  <button class="clear-btn" id="clearOrdersBtn">Clear All Orders</button>
+</div>
+
+
+
+<script>
+const ordersList = document.getElementById("orders-list");
+const clearBtn = document.getElementById("clearOrdersBtn");
+
+function loadOrders() {
+  ordersList.innerHTML = "";
+  const orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+  if (orders.length === 0) {
+    ordersList.innerHTML = "<p style='text-align:center; color:gray;'>You have no orders yet.</p>";
+    clearBtn.style.display = "none";
+    return;
+  }
+
+  clearBtn.style.display = "block";
+
+  // Reverse without changing original array
+  const reversedOrders = [...orders].reverse();
+
+  reversedOrders.forEach((order, index) => {
+    const orderDiv = document.createElement("div");
+    orderDiv.classList.add("order");
+
+    orderDiv.innerHTML = `
+      <h4>Order #${reversedOrders.length - index} - ${order.date}</h4>
+      <p><strong>Name:</strong> ${order.name}</p>
+      <p><strong>Address:</strong> ${order.address}</p>
+      <p><strong>Payment:</strong> ${order.payment}</p>
+      <p><strong>Total:</strong> ₹${order.total}</p>
+      <h5>Items:</h5>
+      <ul>
+        ${order.items.map(item => {
+          const name = item.name || item;
+          const price = item.price || 0;
+          const img = item.image || "https://via.placeholder.com/50";
+          return `<li><img src="${img}" alt=""> ${name} - ₹${price}</li>`;
+        }).join('')}
+      </ul>
+    `;
+
+    ordersList.appendChild(orderDiv);
+  });
+}
+
+// Clear all orders
+clearBtn.addEventListener("click", () => {
+  if (confirm("Are you sure you want to delete all orders?")) {
+    localStorage.removeItem("orders");
+    loadOrders(); // reload page content
+  }
+});
+
+// Load orders initially
+loadOrders();
+</script>
+<footer>© 2025 Tomato | Order History 🍴</footer>
+</body>
+</html>

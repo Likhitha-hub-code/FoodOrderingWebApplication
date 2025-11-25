@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="C:\Users\HP\Documents\Tomato.png">
+  <title>Tomato</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    html {
+  scroll-behavior: smooth;
+}
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #fff7f5;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background-color: #100402de;
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+
+    header nav a {
+      color: #fff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    header nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Discount Banner */
+    .discount-banner {
+      background-color: rgba(19, 7, 5, 0.95); /* tomato color */
+      color: white;
+      overflow: hidden;
+      white-space: nowrap;
+      width: 100%;
+      font-weight: 500;
+      padding: 10px 0;
+      box-sizing: border-box;
+    }
+
+    .scrolling-text {
+      display: inline-block;
+      padding-left: 100%; /* start from right */
+      animation: scroll-left 20s linear infinite;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Hero section (Home Section) */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') center/cover no-repeat;
+      height: 750px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    }
+
+    .hero h2 {
+      font-size: 2.2rem;
+      background: rgba(0,0,0,0.4);
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    /* Search Section */
+    #search-section {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    #search-section h2 {
+      margin-bottom: 1rem;
+      color: #ff6347;
+    }
+
+    .search-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-bar input {
+      width: 60%;
+      padding: 10px;
+      border-radius: 25px;
+      border: 2px solid #ff6347;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    .search-bar button {
+      padding: 10px 20px;
+      border: none;
+      background-color: #ff6347;
+      color: white;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .search-bar button:hover {
+      background-color: #e5533c;
+    }
+
+    /* Restaurant Cards */
+    .restaurants {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card-content h3 {
+      font-size: 1.2rem;
+      color: #ff6347;
+      margin-bottom: 5px;
+    }
+
+    .card-content p {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .rating {
+      background-color: #ff6347;
+      color: white;
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #201311e0;
+      color: white;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.4rem; }
+      .hero h2 { font-size: 1.5rem; }
+      .search-bar input { width: 80%; }
+      .discount-banner { font-size: 0.8rem; }
+    }
+    .contact-section {
+  background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+  position: relative;
+}
+
+.contact-section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 1;
+}
+
+.contact-container {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.1);
+  padding: 30px;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+}
+
+.contact-container h2 {
+  color: #ff6347;
+  margin-bottom: 10px;
+}
+
+.contact-details p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.restaurant-link {
+  text-decoration: none;
+  color: inherit;
+/* make hero a positioned container so absolute children are placed relative to it */
+.hero {
+  position: relative;
+}
+
+/* right floating GIF */
+.floating-gif-right{
+  position: absolute;
+  bottom: 100px;
+  right: 300px;
+  width: 250px;
+  animation: floatUpDown 3s ease-in-out infinite;
+  z-index: 10;
+  display: block;
+  opacity: 0.8;
+}
+
+/* left floating GIF */
+.floating-gif-left {
+  position: absolute;
+  bottom: 60px;
+  left: 60px;
+  width: 150px;
+  animation: floatUpDown 3s ease-in-out infinite;
+  z-index: 10;
+  display: block;
+  opacity: 0.8;
+}
+
+/* gentle float animation */
+@keyframes floatUpDown {
+  0%, 100% { transform: translateY(0); }
+  50%     { transform: translateY(-18px); }
+}
+
+/* smaller screens: reduce size and move gifs inward */
+@media (max-width: 700px) {
+  .floating-gif-right,
+  .floating-gif-left {
+    width: 110px;
+    bottom: 30px;
+  }
+  .floating-gif-right { right: 30px; }
+  .floating-gif-left  { left: 30px; }
+}
+}
+.cart-icon {
+  position: fixed;
+  top: 10px;
+  right: 370px;
+  background: #171011e1;
+  color: white;
+  font-size: 20px;
+  padding: 10px 15px;
+  border-radius: 25px;
+  cursor: pointer;
+  z-index: 9999; /* 👈 stays on top of logout button */
+}
+
+.cart-icon:hover {
+  background: #0e0b0be4;
+}
+
+.cart-box {
+  position: fixed;
+  top: 70px;
+  right: 30px;
+  width: 250px;
+  background: white;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  border-radius: 10px;
+  padding: 15px;
+  display: none;
+  z-index: 9999; /* 👈 same here */
+}
+
+.cart-box h3 {
+  margin-bottom: 10px;
+  color: #333;
+  text-align: center;
+}
+
+.cart-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.cart-box ul li {
+  padding: 5px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-box button {
+  width: 100%;
+  background: #ff4757;
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cart-box button:hover {
+  background: #ff6b81;
+}
+.quick-order {
+  text-align: center;
+  margin: 50px 0;
+}
+
+.quick-order h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.quick-items {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.food {
+  background: #180505ea;
+  border-radius: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 15px;
+  width: 140px;
+  text-align: center;
+  transition: transform 0.8s;
+  opacity:0.8
+}
+
+.food:hover {
+  transform: translateY(-5px);
+}
+
+.food img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+}
+
+.food p {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.food button {
+  margin-top: 8px;
+  background: #ff4500;
+  color: #fff;
+  border: none;
+  padding: 3px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.food button:hover {
+  background: #e63e00;
+}
+
+
+
+  </style>
+</head>
+<body>
+
+  <header>
+  <h1>🍅 Tomato</h1>
+  <nav>
+    <a href="#home-section" id="home-link">Home</a>
+    <a href="#search-section" id="restaurant-link">Restaurants</a>
+    <a href="#contact" id="contact-link">Contact</a>
+    <button id="logoutBtn" style="background:none;border:none;color:white;cursor:pointer;font-size:1rem;">&nbsp; Logout</button>
+  </nav>
+</header>
+
+  <!-- Discount Scrolling Banner -->
+  <div class="discount-banner">
+    <div class="scrolling-text">
+      🎉 50% OFF on all orders above ₹500! &nbsp;&nbsp; | &nbsp;&nbsp; 🍔 Buy 1 Get 1 Free on selected restaurants! &nbsp;&nbsp; | &nbsp;&nbsp; 🍕 Free dessert with every meal above ₹300!
+    </div>
+  </div>
+
+  <!-- Home Hero Section -->
+
+  <div class="hero" id="home-section">
+    <h2></h2>
+    <img src="burger.gif" alt="Floating Food" class="floating-gif-right" style="opacity: 0.8;">
+     <section class="quick-order">
+  <h2></h2>
+  <div class="quick-items">
+    <div class="food" data-item="Pizza" data-price="250">
+      <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" alt="Pizza">
+      <p>Pizza</p>
+      <button>Add to Cart</button>
+    </div>
+    <div class="food" data-item="Cake" data-price="200">
+      <img src="cake.jpg" alt="Cake">
+      <p>Cake</p>
+      <button>Add to Cart</button>
+    </div>
+    <div class="food" data-item="Burger" data-price="180">
+      <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="Burger">
+      <p>Burger</p>
+      <button>Add to Cart</button>
+    </div>
+    <div class="food" data-item="Biryani" data-price="300">
+      <img src="Biryani.jpg" alt="Biryani">
+      <p>Biryani</p>
+      <button>Add to Cart</button>
+    </div>
+    <div class="food" data-item="Veg Meal" data-price="220">
+      <img src="Meal.jpg" alt="Veg Meal">
+      <p>Veg Meal</p>
+      <button>Add to Cart</button>
+    </div>
+  </div>
+</section>
+    <!--<img src="" alt="Floating drink" class="floating-gif-left" style="opacity: 0.8s;">-->
+  </div>
+
+  <!-- Search Section -->
+  <div class="container" id="search-section">
+    <h2>Find Your Favorite Restaurant</h2>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search for restaurants...">
+      <button onclick="searchRestaurant()">Search</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2 style="margin-bottom:1rem;">Top Picks</h2>
+    <div class="restaurants" id="restaurant-list">
+      <a href="okra.html" class="restaurant-link">
+
+      <div class="card">
+        <img src="https://b.zmtcdn.com/data/pictures/3/91833/8c1ffb906ab888a19c8af7119399c4cf_featured_v2.jpg" alt="Okra">
+        <div class="card-content">
+          <h3>Okra</h3>
+          <p>Continental, North Indian, Chinese</p>
+          <span class="rating">⭐ 4.1</span>
+        </div>
+      </div>
+      </a>
+      <a href="solcito.html" class="restaurant-link">
+      <div class="card">
+        <img src="https://b.zmtcdn.com/data/pictures/4/21611924/4cf51981c7b17c30f046f5b2068c5058_featured_v2.jpg" alt="Solcito">
+        <div class="card-content">
+          <h3>Solcito - The Leela</h3>
+          <p>Continental, Oriental, European</p>
+          <span class="rating">⭐ 3.7</span>
+        </div>
+      </div>
+    </a>
+    <a href="butterfly.html" class="restaurant-link">
+      <div class="card">
+        <img src="https://b.zmtcdn.com/data/pictures/9/21962699/87d735ae44cc4fc7adbdd715ec0ed5f0_featured_v2.jpg" alt="Butterfly High">
+        <div class="card-content">
+          <h3>Butterfly High</h3>
+          <p>Salads, Chinese, Continental</p>
+          <span class="rating">⭐ 4.2</span>
+        </div>
+      </div>
+    </a>
+    </div>
+  </div>
+  <div class="container">
+  <h2 style="margin-bottom:1rem;"></h2>
+  <div class="restaurants" id="restaurant-list">
+    <a href="okra.html" class="restaurant-link">
+    <div class="card">
+      <img src="https://b.zmtcdn.com/data/pictures/3/91833/8c1ffb906ab888a19c8af7119399c4cf_featured_v2.jpg" alt="Okra">
+      <div class="card-content">
+        <h3>Okra</h3>
+        <p>Continental, North Indian, Chinese</p>
+        <span class="rating">⭐ 4.1</span>
+      </div>
+    </div>
+  </a>
+  <a href="solcito.html" class="restaurant-link">
+    <div class="card">
+      <img src="https://b.zmtcdn.com/data/pictures/4/21611924/4cf51981c7b17c30f046f5b2068c5058_featured_v2.jpg" alt="Solcito">
+      <div class="card-content">
+        <h3>Solcito - The Leela</h3>
+        <p>Continental, Oriental, European</p>
+        <span class="rating">⭐ 3.7</span>
+      </div>
+    </div>
+  </a>
+    <a href="medley.html" class="restaurant-link">
+    <div class="card">
+      <img src="https://b.zmtcdn.com/data/pictures/7/18811647/42ab4f9c7f6816a20e2bf2a7d615bc20_featured_v2.jpg" alt="Medley">
+      <div class="card-content">
+        <h3>Medley</h3>
+        <p>Continental, Chinese, North Indian</p>
+        <span class="rating">⭐ 3.8</span>
+      </div>
+    </a>
+    </div>
+    <a href="butterfly.html" class="restaurant-link">
+    <div class="card">
+      <img src="https://b.zmtcdn.com/data/pictures/9/21962699/87d735ae44cc4fc7adbdd715ec0ed5f0_featured_v2.jpg" alt="Butterfly High">
+      <div class="card-content">
+        <h3>Butterfly High</h3>
+        <p>Salads, Chinese, Continental</p>
+        <span class="rating">⭐ 4.2</span>
+      </div>
+    </div>
+  </a>
+  <a href="kavyam.html" class="restaurant-link">
+    <div class="card">
+      <img src="https://b.zmtcdn.com/data/pictures/5/20961945/282e6d7cd113d90e6f1dadeb35cd3001_featured_v2.jpg" alt="Kavyam The Telugu Table">
+      <div class="card-content">
+        <h3>Kavyam The Telugu Table</h3>
+        <p>South Indian, North Indian, Biryani</p>
+        <span class="rating">⭐ 4.3</span>
+      </div>
+    </div>
+  </a>
+  <a href="thangedu.html" class="restaurant-link">
+    <div class="card">
+      <img src="https://b.zmtcdn.com/data/pictures/1/20243841/680cb0189623199b524dad706e355366_featured_v2.jpg" alt="Thangedu">
+      <div class="card-content">
+        <h3>Thangedu</h3>
+        <p>South Indian, Biryani, Chinese</p>
+        <span class="rating">⭐ 3.5</span>
+      </div>
+    </div>
+  </a>
+  <a href="zythum.html" class="restaurant-link">
+    <div class="card">
+      <img src="https://b.zmtcdn.com/data/pictures/3/20598223/d22c4c8ad62777bc52247fbda9e40fe9_featured_v2.jpg" alt="ZYTHUM Brewing Co.">
+      <div class="card-content">
+        <h3>ZYTHUM Brewing Co.</h3>
+        <p>Continental, Pizza, North Indian</p>
+        <span class="rating">⭐ 4.3</span>
+      </div>
+    </div>
+  </a>
+    <a href="habitat.html" class="restaurant-link">
+    <div class="card">
+      <img src="https://b.zmtcdn.com/data/pictures/0/21058610/83c3937d18e9ce646cab62d5565f5d8a_featured_v2.jpg" alt="Habitat Cafe">
+      <div class="card-content">
+        <h3>Habitat Cafe</h3>
+        <p>Cafe, Coffee, Beverages</p>
+        <span class="rating">⭐ 4.3</span>
+      </div>
+    </div>
+  </a>
+  <a href="krishnapatnam.html" class="restaurant-link">
+    <div class="card">
+      <img src="https://b.zmtcdn.com/data/pictures/chains/1/18808521/9f666524cd884ca4cbee928660946de8_featured_v2.jpg" alt="Krishnapatnam">
+      <div class="card-content">
+        <h3>Krishnapatnam</h3>
+        <p>Andhra, Chinese, North Indian</p>
+        <span class="rating">⭐ 4.2</span>
+      </div>
+    </div>
+  </a>
+  </div>
+</div>
+
+
+  <!-- Contact Info Section -->
+<section id="contact" class="contact-section">
+  <div class="contact-container">
+    <h2>Contact Us</h2>
+    <p>We’d love to hear from you! Reach out to us for any queries or feedback.</p>
+    <div class="contact-details">
+      <p><strong>📍 Address:</strong> Tomato HQ, Banjara Hills, Hyderabad</p>
+      <p><strong>📞 Phone:</strong> +91 98765 43210</p>
+      <p><strong>📧 Email:</strong> support@tomato.com</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Tomato | Taste the Best of Hyderabad 🍴
+</footer>
+
+<script>
+  // ✅ Smooth scroll to Home
+  document.getElementById('home-link').addEventListener('click', function(event) {
+    event.preventDefault();
+    document.getElementById('home-section').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // ✅ Smooth scroll to Restaurants
+  document.getElementById('restaurant-link').addEventListener('click', function(event) {
+    event.preventDefault();
+    document.getElementById('search-section').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // ✅ Smooth scroll to Contact
+  document.getElementById('contact-link').addEventListener('click', function(event) {
+    event.preventDefault();
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // ✅ Logout function
+  document.getElementById('logoutBtn').addEventListener('click', function() {
+    alert("Logout successfully!");
+    window.location.href = "home1.html"; // redirect to login page
+  });
+
+  // ✅ Search Function
+  function searchRestaurant() {
+    const input = document.getElementById('searchInput').value.toLowerCase();
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+      const title = card.querySelector('h3').innerText.toLowerCase();
+      card.style.display = title.includes(input) ? 'block' : 'none';
+    });
+  }
+</script>
+<!-- 🛒 Cart Icon + Box (add this before closing </body>) -->
+<div class="cart-icon" onclick="toggleCart()">
+  🛒 <span id="cart-count">0</span>
+</div>
+
+<div id="cart-box" class="cart-box">
+  <h3>Your Cart</h3>
+  <ul id="cart-items"></ul>
+  <button onclick="checkout()">Checkout</button>
+</div>
+<script>
+  let cart = [];
+
+  function addToCart(item) {
+    cart.push(item);
+    document.getElementById('cart-count').innerText = cart.length;
+    alert(item + " added to cart!");
+  }
+
+  function toggleCart() {
+    const box = document.getElementById('cart-box');
+    box.style.display = box.style.display === "block" ? "none" : "block";
+
+    const list = document.getElementById('cart-items');
+    list.innerHTML = "";
+    cart.forEach(i => {
+      const li = document.createElement('li');
+      li.textContent = i;
+      list.appendChild(li);
+    });
+  }
+
+  function checkout() {
+    if (cart.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    window.location.href = "checkout.html";
+  }
+// ✅ Enhanced Add-to-Cart Functionality (No layout change)
+let cartItemsData = [];
+const cartCountEl = document.getElementById("cart-count");
+const cartBox = document.getElementById("cart-box");
+const cartList = document.getElementById("cart-items");
+
+// This function updates the cart display
+function updateCartUI() {
+  cartList.innerHTML = "";
+  let total = 0;
+
+  cartItemsData.forEach((item, index) => {
+    total += item.price;
+    const li = document.createElement("li");
+    li.innerHTML = `
+      ${item.name} - ₹${item.price}
+      <button onclick="removeItem(${index})" style="float:right;border:none;background:none;color:red;cursor:pointer;">✖</button>
+    `;
+    cartList.appendChild(li);
+  });
+
+  const totalLi = document.createElement("li");
+  totalLi.style.borderTop = "1px solid #ccc";
+  totalLi.style.paddingTop = "8px";
+  totalLi.innerHTML = `<strong>Total: ₹${total}</strong>`;
+  cartList.appendChild(totalLi);
+
+  cartCountEl.innerText = cartItemsData.length;
+}
+
+// ✅ Add item function (called on button click)
+function addToCart(itemName, price = 100) {
+  cartItemsData.push({ name: itemName, price: price });
+  updateCartUI();
+  alert(`${itemName} added to cart!`);
+}
+document.querySelectorAll('.food button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const parent = btn.closest('.food');
+    const name = parent.getAttribute('data-item');
+    const price = parseInt(parent.getAttribute('data-price')) || 100;
+    addToCart(name, price);
+  });
+});
+
+
+// ✅ Remove item from cart
+function removeItem(index) {
+  cartItemsData.splice(index, 1);
+  updateCartUI();
+}
+
+// ✅ Toggle cart box
+function toggleCart() {
+  cartBox.style.display = cartBox.style.display === "block" ? "none" : "block";
+}
+
+// ✅ Checkout
+function checkout() {
+  if (cartItemsData.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+  alert("Order placed successfully!");
+  cartItemsData = [];
+  updateCartUI();
+  cartBox.style.display = "none";
+}
+
+// ✅ If you later add “Add to Cart” buttons:
+document.querySelectorAll("[data-item]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const name = btn.getAttribute("data-item");
+    const price = parseInt(btn.getAttribute("data-price")) || 100;
+    addToCart(name, price);
+  });
+});
+</script>
+
+</body>
+</html>

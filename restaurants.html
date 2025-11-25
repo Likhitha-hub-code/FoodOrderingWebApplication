@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurants</title>
+<link rel="stylesheet" href="restaurants.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Welcome Header with Logout -->
+    <div class="welcome-header">
+        <span id="welcomeText">Welcome, User!</span>
+        <button id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="restaurant-list">
+        <div class="restaurant">
+            <h2>Pizza Hut</h2>
+            <div class="menu-item"><span>Margherita Pizza</span><span>$10</span></div>
+            <div class="menu-item"><span>Pepperoni Pizza</span><span>$12</span></div>
+            <div class="menu-item"><span>Veggie Pizza</span><span>$11</span></div>
+        </div>
+
+        <div class="restaurant">
+            <h2>Burger King</h2>
+            <div class="menu-item"><span>Whopper</span><span>$8</span></div>
+            <div class="menu-item"><span>Cheese Burger</span><span>$6</span></div>
+            <div class="menu-item"><span>Fries</span><span>$3</span></div>
+        </div>
+
+        <div class="restaurant">
+            <h2>Domino's Pizza</h2>
+            <div class="menu-item"><span>Farmhouse</span><span>$11</span></div>
+            <div class="menu-item"><span>Veg Extravaganza</span><span>$13</span></div>
+            <div class="menu-item"><span>Chicken Dominator</span><span>$14</span></div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item">🏠<span>Home</span></div>
+        <div class="nav-item">🛒<span>Cart</span></div>
+        <div class="nav-item">👤<span>Profile</span></div>
+    </div>
+
+<script>
+    // Get logged-in user from localStorage
+    const user = JSON.parse(localStorage.getItem('user'));
+    const welcomeText = document.getElementById('welcomeText');
+
+    if(user && user.name){
+        welcomeText.textContent = `Welcome, ${user.name}!`;
+    } else {
+        window.location.href = "login.html"; // Redirect if not logged in
+    }
+
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', function(){
+        localStorage.removeItem('user');
+        window.location.href = "login.html";
+    });
+</script>
+
+</body>
+</html>
